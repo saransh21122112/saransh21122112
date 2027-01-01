@@ -28,18 +28,20 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 MOCK = os.environ.get("MOCK_DIR")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
-# Palette, taken from the WorkShield look: warm charcoal and a bright yellow.
-BG = "#151513"
-CARD = "#1c1c19"
-LINE = "#2e2e29"
+# Palette: cream white with the WorkShield yellow. Yellow is used as a fill behind
+# dark text; ACCENT is a deep gold for small text that must read on cream.
+BG = "#FBF6E9"
+CARD = "#FFFDF7"
+LINE = "#E6DDC4"
 YELLOW = "#FCE54A"
-TEXT = "#F5F4EE"
-MUTED = "#A9A89F"
-DIM = "#6F6E66"
-OLIVE = "#8A8547"
+TEXT = "#1D1C17"
+MUTED = "#57554C"
+DIM = "#8A8678"
+OLIVE = "#B8A968"
+ACCENT = "#8A6A00"
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-LANG_COLORS = ["#FCE54A", "#D4C13E", "#A69A3A", "#7F7A4A", "#5E5D52", "#46463F"]
+LANG_COLORS = ["#F5D90A", "#C9A300", "#8A6A00", "#4A4840", "#9A9684", "#D3CBB1"]
 
 
 # ---------------------------------------------------------------- data
@@ -193,26 +195,27 @@ def header():
     for i, (x, y) in enumerate(nodes):
         if i == 3:
             g += (
-                f'<circle cx="{x}" cy="{y}" r="26" fill="{YELLOW}" fill-opacity="0.12"><animate attributeName="r" values="20;30;20" dur="4s" repeatCount="indefinite"/></circle>'
-                f'<circle cx="{x}" cy="{y}" r="12" fill="{YELLOW}"/>'
+                f'<circle cx="{x}" cy="{y}" r="26" fill="{YELLOW}" fill-opacity="0.35"><animate attributeName="r" values="20;30;20" dur="4s" repeatCount="indefinite"/></circle>'
+                f'<circle cx="{x}" cy="{y}" r="12" fill="{YELLOW}" stroke="{ACCENT}" stroke-width="2"/>'
             )
         else:
             g += f'<circle cx="{x}" cy="{y}" r="6" fill="{CARD}" stroke="{OLIVE}" stroke-width="2"/>'
     chips, x = "", 60
     for c in ["Data Scientist @ HRS Group", "GenAI · RAG · Agents", "India"]:
-        p, w = pill(x, 236, c, TEXT, LINE, fill=CARD, size=12)
+        p, w = pill(x, 250, c, TEXT, LINE, fill=CARD, size=12)
         chips += p
         x += w + 10
     body = (
-        f'<defs><radialGradient id="glow" cx="0.82" cy="0.35" r="0.55"><stop offset="0" stop-color="{YELLOW}" stop-opacity="0.16"/>'
+        f'<defs><radialGradient id="glow" cx="0.82" cy="0.35" r="0.55"><stop offset="0" stop-color="{YELLOW}" stop-opacity="0.35"/>'
         f'<stop offset="1" stop-color="{YELLOW}" stop-opacity="0"/></radialGradient>'
-        f'<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="{TEXT}" fill-opacity="0.05"/></pattern></defs>'
+        f'<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="{TEXT}" fill-opacity="0.07"/></pattern></defs>'
         f'<rect width="1000" height="300" rx="22" fill="{BG}"/><rect width="1000" height="300" rx="22" fill="url(#dots)"/>'
         f'<rect width="1000" height="300" rx="22" fill="url(#glow)"/>{g}'
-        f'<text x="60" y="78" font-family="{SANS}" font-size="13" font-weight="700" letter-spacing="3" fill="{YELLOW}">DATA SCIENTIST · AI ENGINEER</text>'
-        f'<text x="58" y="142" font-family="{SANS}" font-size="58" font-weight="800" fill="{TEXT}">Saransh Gupta</text>'
-        f'<text x="60" y="188" font-family="{SANS}" font-size="24" font-weight="600" fill="{MUTED}">I build AI products and agent systems. '
-        f'<tspan fill="{YELLOW}">Idea to production.</tspan></text>{chips}'
+        f'<text x="60" y="72" font-family="{SANS}" font-size="13" font-weight="700" letter-spacing="3" fill="{ACCENT}">DATA SCIENTIST · AI ENGINEER</text>'
+        f'<text x="58" y="134" font-family="{SANS}" font-size="58" font-weight="800" fill="{TEXT}">Saransh Gupta</text>'
+        f'<text x="60" y="176" font-family="{SANS}" font-size="23" font-weight="600" fill="{MUTED}">I build AI products and agent systems.</text>'
+        f'<rect x="52" y="190" width="{len("Idea to production.") * 23 * 0.56 + 18:.0f}" height="36" rx="9" fill="{YELLOW}"/>'
+        f'<text x="62" y="215" font-family="{SANS}" font-size="23" font-weight="800" fill="{TEXT}">Idea to production.</text>{chips}'
     )
     return svg(1000, 300, "Saransh Gupta, Data Scientist and AI Engineer", body)
 
@@ -221,7 +224,7 @@ def section(num, title, note=""):
     body = (
         f'<rect x="1" y="1" width="998" height="56" rx="14" fill="{BG}" stroke="{LINE}"/>'
         f'<rect x="1" y="16" width="4" height="26" rx="2" fill="{YELLOW}"/>'
-        f'<text x="24" y="35" font-family="{MONO}" font-size="13" font-weight="700" fill="{YELLOW}">{num}</text>'
+        f'<text x="24" y="35" font-family="{MONO}" font-size="13" font-weight="700" fill="{ACCENT}">{num}</text>'
         f'<text x="56" y="37" font-family="{SANS}" font-size="20" font-weight="800" fill="{TEXT}">{esc(title)}</text>'
     )
     if note:
@@ -231,12 +234,12 @@ def section(num, title, note=""):
 
 def card(title, label, desc, tags, meta, highlight=False):
     w, h = 490, 206
-    border = YELLOW if highlight else LINE
+    border = ACCENT if highlight else LINE
     lines = wrap(desc, 54, 3)
     body = (
         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="{CARD}" stroke="{border}" stroke-opacity="{0.9 if highlight else 1}" stroke-width="{1.5 if highlight else 1}"/>'
     )
-    lp, _ = pill(24, 22, label, BG if highlight else YELLOW, YELLOW, fill=YELLOW if highlight else "none", size=10)
+    lp, _ = pill(24, 22, label, TEXT, ACCENT if highlight else YELLOW, fill=YELLOW if highlight else "#FFF4B8", size=10)
     body += lp
     body += f'<text x="24" y="80" font-family="{SANS}" font-size="23" font-weight="800" fill="{TEXT}">{esc(title)}</text>'
     for i, ln in enumerate(lines):
@@ -269,7 +272,7 @@ def stats(repos):
     body = f'<rect x="1" y="1" width="998" height="178" rx="18" fill="{CARD}" stroke="{LINE}"/>'
     for i, (num, lab) in enumerate([(len(repos), "Public projects"), (active, "Worked on in the last 90 days"), (stars, "Stars") if stars >= 10 else (len(langs), "Languages used")]):
         x = 36 + i * 150
-        body += f'<text x="{x}" y="92" font-family="{SANS}" font-size="44" font-weight="800" fill="{YELLOW if i == 1 else TEXT}">{num}</text>'
+        body += f'<text x="{x}" y="92" font-family="{SANS}" font-size="44" font-weight="800" fill="{ACCENT if i == 1 else TEXT}">{num}</text>'
         for j, ln in enumerate(wrap(lab, 18, 2)):
             body += f'<text x="{x}" y="{118 + j * 16}" font-family="{SANS}" font-size="12" fill="{MUTED}">{esc(ln)}</text>'
     body += f'<line x1="500" y1="34" x2="500" y2="146" stroke="{LINE}"/>'
@@ -282,7 +285,7 @@ def stats(repos):
     for i, (name, n) in enumerate(top):
         cx, cy = 536 + (i % 3) * 146, 112 + (i // 3) * 26
         body += (
-            f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{LANG_COLORS[i]}"/>'
+            f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{LANG_COLORS[i]}" stroke="{DIM}" stroke-opacity="0.4"/>'
             f'<text x="{cx + 16}" y="{cy}" font-family="{SANS}" font-size="13" fill="{TEXT}">{esc(name.replace(" Notebook", ""))} '
             f'<tspan fill="{DIM}">{round(100 * n / total)}%</tspan></text>'
         )
@@ -292,7 +295,7 @@ def stats(repos):
 def footer():
     body = (
         f'<rect x="1" y="1" width="998" height="88" rx="18" fill="{BG}" stroke="{LINE}"/>'
-        f'<circle cx="40" cy="45" r="6" fill="{YELLOW}"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></circle>'
+        f'<circle cx="40" cy="45" r="6" fill="{YELLOW}" stroke="{ACCENT}" stroke-width="1.5"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></circle>'
         f'<text x="60" y="41" font-family="{SANS}" font-size="15" font-weight="700" fill="{TEXT}">This profile updates itself every day</text>'
         f'<text x="60" y="62" font-family="{SANS}" font-size="13" fill="{MUTED}">Cards, numbers and activity come from my public GitHub work, refreshed by a GitHub Action.</text>'
     )
