@@ -1,7 +1,8 @@
 name: Refresh profile
 
 # Rebuilds the project cards, numbers and activity list in README.md from
-# public GitHub data. Uses only the built-in GITHUB_TOKEN.
+# public GitHub data. Uses only the built-in GITHUB_TOKEN, and only on main:
+# there is no pull_request trigger, so the write token never runs branch code.
 on:
   schedule:
     - cron: "30 0 * * *" # every day at 06:00 IST
@@ -12,39 +13,46 @@ on:
       - "data/profile.json"
       - "scripts/build_profile.py"
       - ".github/workflows/refresh-profile.yml"
-  pull_request:
 
 permissions:
   contents: write
 
 concurrency:
-  group: refresh-profile-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  group: refresh-profile
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # Pull requests from forks get a read-only token, so only same-repo PRs run.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: main
 
-      - name: Build cards, numbers and activity
-        run: python3 scripts/build_profile.py
+      - name: Build cards, numbers and activity, and commit if anything changed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
-
-      - name: Commit if anything changed
         run: |
-          git add -A README.md assets
-          if git diff --cached --quiet; then
-            echo "Nothing new to show."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh profile with latest public work"
-          git push origin HEAD:${{ github.head_ref || github.ref_name }}
+          for attempt in 1 2 3; do
+            python3 scripts/build_profile.py
+            git add -A README.md assets
+            if git diff --cached --quiet; then
+              echo "Nothing new, skipping commit."
+              exit 0
+            fi
+            git commit -q -m "Refresh profile with latest public work"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "main moved during the run; starting again from the latest main (attempt $attempt of 3)."
+              git fetch -q origin main
+              git reset -q --hard origin/main
+            fi
+          done
+          echo "Could not push after 3 attempts."
+          exit 1

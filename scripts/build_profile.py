@@ -87,31 +87,37 @@ def public_repos():
     return [r for r in repos if not r.get("private") and not r.get("fork") and not r.get("archived")]
 
 
+def clean_paragraph(p):
+    """One Markdown paragraph as plain text, keeping underscores inside words."""
+    p = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", p)
+    p = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", p)
+    p = re.sub(r"`([^`]*)`", r"\1", p)
+    p = re.sub(r"(\*\*|__)(?=\S)(.+?)(?<=\S)\1", r"\2", p)
+    p = re.sub(r"(?<![\w*])\*(?=\S)(.+?)(?<=\S)\*(?![\w*])", r"\1", p)
+    p = re.sub(r"(?<![\w_])_(?=\S)(.+?)(?<=\S)_(?![\w_])", r"\1", p)
+    return " ".join(p.split())
+
+
 def readme_blurb(repo):
     """First plain sentence or two of a README, used when a repo has no description."""
     text = api(f"/repos/{USER}/{repo}/readme", raw=True)
     if not text:
         return ""
-    in_code = False
+    # Drop fenced code blocks whole, so blank lines inside them can't confuse the split.
+    text = re.sub(r"^(```|~~~).*?^\1[^\n]*$", "", text, flags=re.S | re.M)
     for para in re.split(r"\n\s*\n", text):
         p = para.strip()
-        if p.startswith("```"):
-            in_code = not in_code if p.count("```") % 2 else in_code
+        if not p or p[0] in "#<>|!-*[`=~" or p.startswith("---"):
             continue
-        if in_code or not p or p[0] in "#<>|!-*[`=" or p.startswith("---"):
-            continue
-        p = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", p)
-        p = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", p)
-        p = re.sub(r"[*_`]", "", p)
-        p = " ".join(p.split())
+        p = clean_paragraph(p)
         if len(p) < 30:
             continue
         sentences = re.split(r"(?<=[.!?])\s+", p)
         out = ""
-        for s in sentences:
-            if len(out) + len(s) > 130:
+        for s_ in sentences:
+            if len(out) + len(s_) > 130:
                 break
-            out = (out + " " + s).strip()
+            out = (out + " " + s_).strip()
         return out or shorten(p, 130)
     return ""
 
