@@ -302,8 +302,11 @@ def footer():
 # ---------------------------------------------------------------- activity
 
 def activity(events, limit):
-    items, seen = [], set()
-    for e in events:
+    """One line per project per day, newest first, keeping the most notable thing done."""
+    rank = {"Made public:": 5, "Started a new project:": 4, "Published a release of": 3,
+            "Merged a pull request in": 2, "Opened a pull request in": 1, "Pushed new work to": 0}
+    best = {}
+    for e in sorted(events, key=lambda e: e.get("created_at", ""), reverse=True):
         repo = e.get("repo", {}).get("name", "")
         owner, _, name = repo.partition("/")
         if owner != USER or name in CONFIG["exclude"] or not e.get("public", True):
@@ -319,8 +322,6 @@ def activity(events, limit):
                 verb = "Opened a pull request in"
             else:
                 continue
-            if pr.get("html_url"):
-                url = pr["html_url"]
         elif t == "CreateEvent" and p.get("ref_type") == "repository":
             verb = "Started a new project:"
         elif t == "ReleaseEvent" and p.get("action") == "published":
@@ -331,14 +332,13 @@ def activity(events, limit):
             verb = "Made public:"
         else:
             continue
-        day = short_day(e["created_at"])
-        key = (day, verb, name)
-        if key in seen:
-            continue
-        seen.add(key)
-        items.append(f"- <code>{day}</code> &nbsp;{verb} [{name}]({url})")
-        if len(items) >= limit:
-            break
+        key = (short_day(e["created_at"]), name)
+        if key not in best:
+            best[key] = [e["created_at"], verb, url]
+        elif rank[verb] > rank[best[key][1]]:
+            best[key][1:] = [verb, url]
+    rows = sorted(best.items(), key=lambda kv: kv[1][0], reverse=True)[:limit]
+    items = [f"- <code>{day}</code> &nbsp;{verb} [{name}]({url})" for (day, name), (_, verb, url) in rows]
     return "\n".join(items) or "- Nothing public in the last few weeks."
 
 
@@ -411,7 +411,7 @@ def main():
     recent = [r for r in repos if r["name"] not in featured_repos][: CONFIG["recent_count"]]
     rcells = []
     for r in recent:
-        desc = CONFIG["descriptions"].get(r["name"]) or (r.get("description") or "").strip() or readme_blurb(r["name"]) or "A new project. Details coming soon."
+        desc = CONFIG["descriptions"].get(r["name"]) or (r.get("description") or "").strip() or readme_blurb(r["name"]) or "Work in progress. More details soon."
         tags = [t for t in [r.get("language")] + (r.get("topics") or []) if t][:3] or ["Code"]
         meta = f"Updated {when(r['pushed_at'])}"
         put(f"generated/recent-{r['name'].lower()}.svg", card(pretty(r["name"]), "RECENT", desc, tags, meta))
