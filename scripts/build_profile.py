@@ -304,7 +304,7 @@ def footer():
 def activity(events, limit):
     """One line per project per day, newest first, keeping the most notable thing done."""
     rank = {"Made public:": 5, "Started a new project:": 4, "Published a release of": 3,
-            "Merged a pull request in": 2, "Opened a pull request in": 1, "Pushed new work to": 0}
+            "Merged a pull request in": 2, "Wrapped up a pull request in": 2, "Opened a pull request in": 1, "Pushed new work to": 0}
     best = {}
     for e in sorted(events, key=lambda e: e.get("created_at", ""), reverse=True):
         repo = e.get("repo", {}).get("name", "")
@@ -316,8 +316,10 @@ def activity(events, limit):
         if t == "PullRequestEvent":
             pr = p.get("pull_request") or {}
             action = p.get("action")
-            if action == "closed" and pr.get("merged"):
+            if action == "closed" and (pr.get("merged") or pr.get("merged_at")):
                 verb = "Merged a pull request in"
+            elif action == "closed" and "merged" not in pr and "merged_at" not in pr:
+                verb = "Wrapped up a pull request in"  # newer event payloads leave out merge details
             elif action == "opened":
                 verb = "Opened a pull request in"
             else:
