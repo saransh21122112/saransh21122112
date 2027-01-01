@@ -45,10 +45,10 @@ Outside work I build my own **AI SaaS products and multi-agent systems** for bus
 <!-- RECENT:START -->
 <p>
 <a href="https://github.com/saransh21122112/Developer-Portfolio-AutoSync-Agent"><img src="assets/generated/recent-developer-portfolio-autosync-agent.svg" alt="Developer Portfolio Autosync Agent: An automated modular agent to sync GitHub project metadata directly into a developer portfolio." width="49%"/></a>
-<a href="https://github.com/saransh21122112/saransh-builds"><img src="assets/generated/recent-saransh-builds.svg" alt="Saransh Builds: A new project. Details coming soon." width="49%"/></a>
+<a href="https://github.com/saransh21122112/saransh-builds"><img src="assets/generated/recent-saransh-builds.svg" alt="Saransh Builds: Work in progress. More details soon." width="49%"/></a>
 </p>
 <p>
-<a href="https://github.com/saransh21122112/budget-desk"><img src="assets/generated/recent-budget-desk.svg" alt="Budget Desk: Local personal budget app (INR, Indian digit grouping). FastAPI + SQLite backend, one static static/index.html, no build step." width="49%"/></a>
+<a href="https://github.com/saransh21122112/budget-desk"><img src="assets/generated/recent-budget-desk.svg" alt="Budget Desk: A local personal budget app in rupees with Indian digit grouping. FastAPI and SQLite, no build step." width="49%"/></a>
 <a href="https://github.com/saransh21122112/backend_eng_assessment"><img src="assets/generated/recent-backend_eng_assessment.svg" alt="Backend Eng Assessment: This project benchmarks CognoDB Cloud against Neo4j AuraDB Free, Neo4j Community, Memgraph, and ArangoDB on a shared ~200k-edge…" width="49%"/></a>
 </p>
 <!-- RECENT:END -->
@@ -57,14 +57,12 @@ Outside work I build my own **AI SaaS products and multi-agent systems** for bus
 <img src="assets/section-3.svg" alt="Latest activity" width="100%"/>
 
 <!-- ACTIVITY:START -->
-- <code>1 Jan</code> &nbsp;Pushed new work to [claude-ai-company](https://github.com/saransh21122112/claude-ai-company)
 - <code>1 Jan</code> &nbsp;Opened a pull request in [product-team](https://github.com/saransh21122112/product-team)
-- <code>31 Dec</code> &nbsp;Pushed new work to [product-team](https://github.com/saransh21122112/product-team)
 - <code>1 Jan</code> &nbsp;Opened a pull request in [claude-ai-company](https://github.com/saransh21122112/claude-ai-company)
 - <code>31 Dec</code> &nbsp;Opened a pull request in [product-team](https://github.com/saransh21122112/product-team)
-- <code>6 Dec</code> &nbsp;Pushed new work to [realitysim-mini](https://github.com/saransh21122112/realitysim-mini)
-- <code>6 Dec</code> &nbsp;Pushed new work to [Developer-Portfolio-AutoSync-Agent](https://github.com/saransh21122112/Developer-Portfolio-AutoSync-Agent)
 - <code>6 Dec</code> &nbsp;Opened a pull request in [realitysim-mini](https://github.com/saransh21122112/realitysim-mini)
+- <code>6 Dec</code> &nbsp;Pushed new work to [Developer-Portfolio-AutoSync-Agent](https://github.com/saransh21122112/Developer-Portfolio-AutoSync-Agent)
+- <code>2 Dec</code> &nbsp;Opened a pull request in [realitysim-mini](https://github.com/saransh21122112/realitysim-mini)
 <!-- ACTIVITY:END -->
 
 <img src="assets/section-4.svg" alt="Tech I work with" width="100%"/>
