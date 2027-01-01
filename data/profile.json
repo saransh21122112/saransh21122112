@@ -1,0 +1,101 @@
+{
+  "user": "saransh21122112",
+  "featured": [
+    {
+      "name": "WorkShield",
+      "label": "EARLY ACCESS",
+      "description": "Free tools to plan for a job change, made for India. Plan ahead, breathe easier. Early access is open.",
+      "tags": [
+        "Product",
+        "India",
+        "FinTech"
+      ],
+      "highlight": true
+    },
+    {
+      "repo": "product-team",
+      "name": "Product Team",
+      "label": "CLAUDE CODE PLUGIN",
+      "description": "Five agents that take a product job from request to a tested pull request, and ask before anything public or permanent.",
+      "tags": [
+        "Claude Code",
+        "Agents",
+        "Automation"
+      ]
+    },
+    {
+      "repo": "claude-ai-company",
+      "name": "AI Company",
+      "label": "CLAUDE CODE PLUGIN",
+      "description": "An in-house AI company: department agents draft and deliver work for review, grounded in notes kept in an Obsidian vault.",
+      "tags": [
+        "Claude Code",
+        "Multi-agent",
+        "Obsidian"
+      ]
+    },
+    {
+      "repo": "realitysim-mini",
+      "name": "RealitySim Mini",
+      "label": "PROOF OF CONCEPT",
+      "description": "A browser simulation lab: watch a system play out in 3D, then test plans thousands of times to see which hold up.",
+      "tags": [
+        "Python",
+        "3D",
+        "Monte Carlo"
+      ]
+    },
+    {
+      "repo": "nexara-poc",
+      "name": "Nexara AI",
+      "label": "PROOF OF CONCEPT",
+      "description": "A factory for Claude Code plugins, skills and MCP servers: spec with an LLM, test, then deliver to the customer's repo.",
+      "tags": [
+        "FastAPI",
+        "LangGraph",
+        "MCP"
+      ]
+    },
+    {
+      "repo": "foundry",
+      "name": "Foundry",
+      "label": "OPEN SOURCE",
+      "description": "A self-hosted AI company on your own AWS account. Every department runs as an agent inside guardrails you control.",
+      "tags": [
+        "TypeScript",
+        "AWS CDK",
+        "Agents"
+      ]
+    },
+    {
+      "repo": "autonomous_ai_clipper",
+      "name": "ClipForge",
+      "label": "OPEN SOURCE",
+      "description": "A multi-agent system that turns long videos into platform-ready clips, with every agent's work streamed live.",
+      "tags": [
+        "OpenAI",
+        "Multi-agent",
+        "Video"
+      ]
+    },
+    {
+      "repo": "ai-content-moderation-agent",
+      "name": "Sentinel",
+      "label": "OPEN SOURCE",
+      "description": "A multi-agent content moderation API with GPT-4o, AWS Rekognition and a Next.js dashboard to test every feature.",
+      "tags": [
+        "FastAPI",
+        "GPT-4o",
+        "AWS"
+      ]
+    }
+  ],
+  "recent_count": 4,
+  "activity_count": 8,
+  "exclude": [
+    "saransh21122112"
+  ],
+  "descriptions": {
+    "budget-desk": "A local personal budget app in rupees with Indian digit grouping. FastAPI and SQLite, no build step."
+  }
+}
