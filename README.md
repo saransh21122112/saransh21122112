@@ -62,7 +62,7 @@ Outside work I build my own **AI SaaS products and multi-agent systems** for bus
 - <code>31 Dec</code> &nbsp;Opened a pull request in [product-team](https://github.com/saransh21122112/product-team)
 - <code>6 Dec</code> &nbsp;Opened a pull request in [realitysim-mini](https://github.com/saransh21122112/realitysim-mini)
 - <code>6 Dec</code> &nbsp;Pushed new work to [Developer-Portfolio-AutoSync-Agent](https://github.com/saransh21122112/Developer-Portfolio-AutoSync-Agent)
-- <code>2 Dec</code> &nbsp;Opened a pull request in [realitysim-mini](https://github.com/saransh21122112/realitysim-mini)
+- <code>2 Dec</code> &nbsp;Pushed new work to [realitysim-mini](https://github.com/saransh21122112/realitysim-mini)
 <!-- ACTIVITY:END -->
 
 <img src="assets/section-4.svg" alt="Tech I work with" width="100%"/>
